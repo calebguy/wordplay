@@ -126,7 +126,7 @@
                         allWordsFormed.push(someResult.responseJSON.all[p]);
                     }
                     
-                    var APIkey = "dict.1.1.20181124T041325Z.e581716fc8d92efb.c64dc11cd7db2b6a9ae026ee97a33f55e62077c5";
+                    var APIkey = "KEY_HERE";
                     
                     $.each(someResult.responseJSON.all, (_index, val)=> {
                 var defURL = `https://dictionary.yandex.net/api/v1/dicservice.json/lookup?key=${APIkey}&lang=en-en&text=${val}`;
@@ -295,64 +295,7 @@
         
         function sentenceStruc6(verb1, determiner, noun, verb2) {
             return `${verb1} ${determiner} ${noun} ${verb2}`;
-        }
-        
-        
-        
-        
-        //look into using $.each here               
-//                    for (var j = 1; j < someResult.responseJSON.all.length; j++) {
-//                var APIkey = "dict.1.1.20181124T041325Z.e581716fc8d92efb.c64dc11cd7db2b6a9ae026ee97a33f55e62077c5";
-//                var defURL = "https://dictionary.yandex.net/api/v1/dicservice.json/lookup?key=" + APIkey + "&lang=en-en&text=" + someResult.responseJSON.all[j];
-//                
-//                $.ajax({
-//                url: defURL,
-//                complete:function(newData){
-//                    if (newData.responseJSON.def.length == 1) {
-//                        console.log(newData.responseJSON.def[0].pos);
-//                    
-//                    if (newData.responseJSON.def[0].pos == 'verb') {
-//                        verb.push(newData.responseJSON.def[0].text);
-//                        randVerb1 = Math.floor(Math.random() * Math.floor(verb.length));
-//                        randVerb2 = Math.floor(Math.random() * Math.floor(verb.length));
-//                    } else if (newData.responseJSON.def[0].pos == 'adjective') {
-//                        adjective.push(newData.responseJSON.def[0].text);
-//                    } else if (newData.responseJSON.def[0].pos == 'conjunction') {
-//                        conjunction.push(newData.responseJSON.def[0].text);
-//                    } else if (newData.responseJSON.def[0].pos == 'noun') {
-//                        noun.push(newData.responseJSON.def[0].text);
-//                        randNoun1 = Math.floor(Math.random() * Math.floor(noun.length));
-//                        randNoun2 = Math.floor(Math.random() * Math.floor(noun.length));
-//                    } else if (newData.responseJSON.def[0].pos == 'determiner') {
-//                        determiner.push(newData.responseJSON.def[0].text);
-//                        randDet = Math.floor(Math.random() * Math.floor(determiner.length));
-//                    } else if (newData.responseJSON.def[0].pos == 'preposition') {
-//                        preposition.push(newData.responseJSON.def[0].text);
-//                    } else if (newData.responseJSON.def[0].pos == 'adverb') {
-//                        adverb.push(newData.responseJSON.def[0].text);
-//                        randAdverb = Math.floor(Math.random() * Math.floor(adverb.length));
-//                    } else if (newData.responseJSON.def[0].pos == 'invariant') {
-//                        invariant.push(newData.responseJSON.def[0].text);
-//                    } else if (newData.responseJSON.def[0].pos == 'interjection') {
-//                        interjection.push(newData.responseJSON.def[0].text);
-//                    } else if (newData.responseJSON.def[0].pos == 'determiner / pronoun') {
-//                        det_pronoun.push(newData.responseJSON.def[0].text);
-//                    } else if (newData.responseJSON.def[0].pos == 'pronoun') {
-//                        pronoun.push(newData.responseJSON.def[0].text);
-//                    } else if (newData.responseJSON.def[0].pos == 'participle') {
-//                        participle.push(newData.responseJSON.def[0].text);
-//                    } else if (newData.responseJSON.def[0].pos == 'numeral') {
-//                        numeral.push(newData.responseJSON.def[0].text);
-//                    } else {
-//                        console.log('idk what pos that is');
-//                    }
-//                }
-//    
-//                    }
-//                });
-//            }
-        
-        
+        }    
     </script>
     
 </body>
