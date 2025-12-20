@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
     
 <head>
-    <script src="jquery-3.3.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
     <script src="p5.min.js"></script>
 	<title>word play</title>
     
@@ -42,47 +42,47 @@
         var windowWidth = window.innerWidth;
         var windowHeight = window.innerHeight;
         
-        var verb = new Array();
-        var adjective = new Array();
-        var noun = new Array();
-        var conjunction = new Array();
-        var determiner = new Array();
-        var preposition = new Array();
-        var adverb = new Array();
-        var invariant = new Array(); 
-        var interjection = new Array();
-        var det_pronoun = new Array();
-        var pronoun = new Array();
-        var participle = new Array();
-        var numeral = new Array();
+        var verb = [];
+        var adjective = [];
+        var noun = [];
+        var conjunction = [];
+        var determiner = [];
+        var preposition = [];
+        var adverb = [];
+        var invariant = []; 
+        var interjection = [];
+        var det_pronoun = [];
+        var pronoun = [];
+        var participle = [];
+        var numeral = [];
         
         var thisResponse = [];
         var holdSentences = [];
         var allWordsFormed = [];
         var numberSentences = 5;
-        var randSentence; //generate random number based on the amount of sentence structures formed
-        var word, currentText;
+        var _randSentence; //generate random number based on the amount of sentence structures formed
+        var _word,_currentTextt;
         var someResult;
-        var testWord;
+        var _testWord;
         var randNoun1, randNoun2, randVerb1, randVerb2, randDet, randAdverb;
         
         var proxy = 'https://cors-anywhere.herokuapp.com/';
         
         var SpeechRecognition = SpeechRecognition || webkitSpeechRecognition;
-        var SpeechGrammarList = SpeechGrammarList || webkitSpeechGrammarList;
-        var SpeechRecognitionEvent = SpeechRecognitionEvent || webkitSpeechRecognitionEvent;
+        var _SpeechGrammarList = _SpeechGrammarList || webkitSpeechGrammarList;
+        var _SpeechRecognitionEvent = _SpeechRecognitionEvent || webkitSpeechRecognitionEvent;
         
         var recognition = new SpeechRecognition();
         recognition.lang = 'en-US';
         
         var clickCount = 0;
-        document.getElementById("btn").addEventListener("click", function() {
+        document.getElementById("btn").addEventListener("click", () => {
             clickCount+=1;
-            randSentence = Math.floor(Math.random() * Math.floor(numberSentences + 1));
+            _randSentence = Math.floor(Math.random() * Math.floor(numberSentences + 1));
             console.log(clickCount);
         });
         
-        document.getElementById("btn").addEventListener("click", function(){
+        document.getElementById("btn").addEventListener("click", ()=> {
         recognition.start();
         console.log('Im listening...');
             //TESTING
@@ -98,23 +98,23 @@
 });
 
         
-        recognition.onresult = function(event) {
+        recognition.onresult = (event) => {
             var last = event.results.length - 1;
             var word = event.results[last][0].transcript;
             console.log(word);
             
-            var myURL = 'http://www.anagramica.com/all/:' + word; //TESTING
+            var myURL = `http://www.anagramica.com/all/:${word}`; //TESTING
             
             $.ajax({
                 url: proxy + myURL,
-                fail: function(data) {
-                    console.log('this didnt work' + data);
+                fail: (data) => {
+                    console.log(`this didnt work${data}`);
                 },
-                complete:function(data){
+                complete:(data)=> {
                     console.log(data.responseJSON.all);
                     
                     for (var i = data.responseJSON.all.length - 1; i >= 0; i--) {
-                        if ((data.responseJSON.all[i].length == 1) && (data.responseJSON.all[i] !== "a") || (data.responseJSON.all[i] == "kc")) {
+                        if ((data.responseJSON.all[i].length === 1) && (data.responseJSON.all[i] !== "a") || (data.responseJSON.all[i] === "kc")) {
                             console.log(data.responseJSON.all[i]);
                             someResult = data;
                             someResult.responseJSON.all.splice(i,1);
@@ -128,55 +128,55 @@
                     
                     var APIkey = "dict.1.1.20181124T041325Z.e581716fc8d92efb.c64dc11cd7db2b6a9ae026ee97a33f55e62077c5";
                     
-                    $.each(someResult.responseJSON.all, function(index, val){
-                var defURL = "https://dictionary.yandex.net/api/v1/dicservice.json/lookup?key=" + APIkey + "&lang=en-en&text=" + val;
+                    $.each(someResult.responseJSON.all, (_index, val)=> {
+                var defURL = `https://dictionary.yandex.net/api/v1/dicservice.json/lookup?key=${APIkey}&lang=en-en&text=${val}`;
                 thisResponse.push(
                     $.ajax({
                         url: defURL,
-                        success: function(data) {
+                        success: (data) => {
                             console.log(data);
                         }
                     })
                 );
             });
                     
-                    $.when.apply($, thisResponse).then(function(){
+                    $.when.apply($, thisResponse).then(()=> {
                 for (var i = 0; i < thisResponse.length; i++) {
                     //console.log(thisResponse[i].responseJSON.def[0].pos);
                     
                     if (thisResponse[i].responseJSON.def.length !== 0) {
                     
-                    if (thisResponse[i].responseJSON.def[0].pos == 'noun') {
+                    if (thisResponse[i].responseJSON.def[0].pos === 'noun') {
                         noun.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'verb') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'verb') {
                         verb.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'adjective') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'adjective') {
                         adjective.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'conjunction') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'conjunction') {
                         conjunction.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'noun') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'noun') {
                         noun.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'determiner') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'determiner') {
                         determiner.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'preposition') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'preposition') {
                         preposition.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'adverb') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'adverb') {
                         adverb.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'invariant') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'invariant') {
                         invariant.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'interjection') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'interjection') {
                         interjection.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'determiner / pronoun') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'determiner / pronoun') {
                         det_pronoun.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'pronoun') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'pronoun') {
                         pronoun.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'participle') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'participle') {
                         participle.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'numeral') {
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'numeral') {
                         numeral.push(thisResponse[i].responseJSON.def[0].text);
-                    } else if (thisResponse[i].responseJSON.def[0].pos == 'undefined'){}
+                    } else if (thisResponse[i].responseJSON.def[0].pos === 'undefined'){}
                     else {
-                        console.log('idk what pos that is: ' + thisResponse[i].responseJSON.def[0].pos);
+                        console.log(`idk what pos that is: ${thisResponse[i].responseJSON.def[0].pos}`);
                     }
                 }
                 }
@@ -189,7 +189,7 @@
                 randAdverb = Math.floor(Math.random() * Math.floor(adverb.length));
                 
                         
-                if (clickCount%2 == 0) {
+                if (clickCount%2 === 0) {
                     if ((noun.length !== 0) && (determiner.length !== 0) && (verb.length !== 0)) {
                         holdSentences.push(sentenceStruc6(verb[randVerb1], determiner[randDet], noun[randNoun2], verb[randVerb2]));
                     } else if ((adverb.length !== 0) && (verb.length !== 0) && (noun.length !== 0)) {
@@ -205,7 +205,7 @@
                 thisResponse = [];
                 
                 
-            }).fail(function() {
+            }).fail(() => {
                 console.log('fail');
             })        
         }
@@ -213,26 +213,26 @@
             
         }
         
-        recognition.onspeechend = function() {
+        recognition.onspeechend = () => {
             recognition.stop();
         }
         
-        recognition.onnomatch = function(event) {
+        recognition.onnomatch = (_event) => {
             output.textContent = 'Im not sure what you said.';
         }
         
-        recognition.onerror = function(event) {
+        recognition.onerror = (_event) => {
             output.textContent = 'There has been an error.';
         }
        
         
-        function setup() {
+        function _setup() {
             var canvas = createCanvas(windowWidth,windowHeight);
             canvas.parent('sketch-holder');
         }
         
         
-        function draw() {
+        function _draw() {
             background(5);
             var posX = 10;
             var posY = 20;
@@ -272,29 +272,29 @@
             fill(51);
         }
         
-        function sentenceStruc1(noun1, verb, noun2) {
+        function _sentenceStruc1(noun1, verb, noun2) {
             
-            return noun1 + " " + verb + " " + noun2;
+            return `${noun1} ${verb} ${noun2}`;
         }
         
-        function sentenceStruc2(determiner, noun, verb) {
-            return determiner + " " + noun + " " + verb;
+        function _sentenceStruc2(determiner, noun, verb) {
+            return `${determiner} ${noun} ${verb}`;
         }
         
         function sentenceStruc3(adverb, verb1, noun, verb2) {
-            return adverb + " " + verb1 + " " + noun + " " + verb2;
+            return `${adverb} ${verb1} ${noun} ${verb2}`;
         }
             
-        function sentenceStruc4(adverb, noun) {
-            return adverb + " " + noun;
+        function _sentenceStruc4(adverb, noun) {
+            return `${adverb} ${noun}`;
         }
         
-        function sentenceStruc5(determiner, noun) {
-            return determiner + " " + noun;
+        function _sentenceStruc5(determiner, noun) {
+            return `${determiner} ${noun}`;
         }
         
         function sentenceStruc6(verb1, determiner, noun, verb2) {
-            return verb1 + " " + determiner + " " + noun + " " + verb2;
+            return `${verb1} ${determiner} ${noun} ${verb2}`;
         }
         
         
