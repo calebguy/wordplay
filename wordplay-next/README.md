@@ -29,8 +29,19 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Cloudflare hosting
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Production: https://wordplay.calebguy.com
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Use Node 24.24 or newer (`nvm use`) and install dependencies with `bun install --frozen-lockfile`.
+
+`npm run build` exports the Next.js frontend to `out/` and bundles the native API Worker. There is no Next.js or vinext server in production.
+
+- `npm run preview` serves the built frontend and APIs in the local Workers runtime.
+- Store `YANDEX_DICTIONARY_API_KEY` in the ignored `.dev.vars` file for local development.
+- First deployment: `npm run build && cf deploy --prebuilt --secrets-file .dev.vars`. Subsequent deployments: `npm run deploy`.
+- `npm run dev` runs the frontend only; use the Worker preview to exercise the APIs.
+
+Authenticate with `cf auth login` or provide a scoped `CLOUDFLARE_API_TOKEN`. The custom domain is declared in `cloudflare.config.ts`; Cloudflare manages its DNS record and TLS certificate on deployment.
+
+Deployments here are CLI-driven; Git push alone does not publish to Cloudflare.
